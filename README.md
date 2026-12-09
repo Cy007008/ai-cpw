@@ -6,7 +6,15 @@
 
 ![主界面](docs/screenshots/01-main.png)
 
+![version](https://img.shields.io/github/v/release/Cy007008/ai-cpw?label=version)
+![license](https://img.shields.io/github/license/Cy007008/ai-cpw)
+
+[**⬇ 下载安装包**](https://github.com/Cy007008/ai-cpw/releases/latest) · [查看更新记录](CHANGELOG.md)
+
 Electron 桌面应用 · 数据全部本地存储 · 无需注册
+
+> 不想装 Node.js？直接下载上面的安装包，双击安装即可使用。
+> 想改代码？往下看「快速开始」。
 
 ---
 
@@ -137,6 +145,14 @@ npm config set registry https://registry.npmmirror.com
 npm run build        # 生成安装包到 dist/
 npm run build:dir    # 只生成免安装目录
 ```
+
+> **国内网络注意**：打包时 electron-builder 需要从 GitHub 下载 Electron 二进制包。
+> 如果失败，先设置镜像：
+>
+> ```powershell
+> $env:ELECTRON_MIRROR="https://npmmirror.com/mirrors/electron/"
+> npm run build
+> ```
 
 ---
 
