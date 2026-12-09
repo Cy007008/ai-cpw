@@ -96,11 +96,16 @@ Electron 桌面应用 · 数据全部本地存储 · 无需注册
 
 ## 快速开始
 
-### 环境要求
+### 方式一：双击启动（推荐新手）
 
-Node.js 18+
+1. 下载并解压项目
+2. 双击 **`启动应用.bat`**
+3. 首次运行会自动提示安装依赖，回答 `Y` 即可
 
-### 安装运行
+脚本会自动完成：检测 Node.js → 安装依赖 → 启动应用。
+依赖只需安装一次，约 100-300MB，视网络情况需要几分钟。
+
+### 方式二：命令行
 
 ```bash
 git clone git@github.com:Cy007008/ai-cpw.git
@@ -109,7 +114,22 @@ npm install
 npm start
 ```
 
-Windows 用户也可以双击 `启动应用.bat`。
+### 环境要求
+
+**Node.js 18 或更高版本** — 未安装请先到 [nodejs.org](https://nodejs.org) 下载 LTS 版本。
+
+> ⚠️ 从 GitHub 直接下载 zip 解压的包里**不含 `node_modules`**，
+> 必须先安装依赖才能运行。`启动应用.bat` 会自动帮你处理这一步。
+
+### 依赖安装慢 / 失败
+
+国内网络建议先换镜像源：
+
+```bash
+npm config set registry https://registry.npmmirror.com
+```
+
+然后重新双击 `启动应用.bat`。
 
 ### 打包安装程序
 
