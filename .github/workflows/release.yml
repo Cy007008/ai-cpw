@@ -75,7 +75,7 @@ jobs:
         run: echo "本次为手动触发，已跳过 Release 发布。产物见 artifact。"
 
       - name: 上传构建产物
-        if: !failure()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: windows-installer
