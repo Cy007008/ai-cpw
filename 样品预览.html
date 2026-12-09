@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内容格式样品 · 五平台对比</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #6366f1; --primary-light: #eef2ff;
+  --bg: #f8fafc; --surface: #fff; --border: #e2e8f0;
+  --text: #1e293b; --text-2: #64748b; --text-3: #94a3b8;
+}
+body {
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7; font-size: 14px;
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: 32px 24px 60px; }
+.head { text-align: center; margin-bottom: 28px; }
+.head h1 { font-size: 26px; margin-bottom: 8px; }
+.head p { color: var(--text-2); font-size: 14px; }
+.head .badge {
+  display: inline-block; margin-top: 12px; padding: 6px 14px;
+  background: var(--primary-light); color: var(--primary);
+  border-radius: 20px; font-size: 12px; font-weight: 600;
+}
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+.tab {
+  padding: 10px 20px; border-radius: 10px; background: var(--surface);
+  border: 1px solid var(--border); cursor: pointer; font-size: 14px;
+  font-weight: 600; color: var(--text-2); transition: all .2s;
+}
+.tab:hover { border-color: var(--primary); color: var(--primary); }
+.tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.panel { display: none; }
+.panel.active { display: block; animation: fade .3s; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 32px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.platform-head {
+  display: flex; align-items: center; gap: 14px; padding-bottom: 18px;
+  border-bottom: 2px solid var(--primary-light); margin-bottom: 22px;
+}
+.platform-icon {
+  width: 48px; height: 48px; border-radius: 12px; background: var(--primary-light);
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.platform-head h2 { font-size: 20px; }
+.platform-head p { color: var(--text-2); font-size: 13px; }
+.field { margin-bottom: 18px; }
+.field-label {
+  font-size: 12px; font-weight: 700; color: var(--primary);
+  text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px;
+  display: flex; align-items: center; gap: 6px;
+}
+.field-label::before { content: ''; width: 3px; height: 14px; background: var(--primary); border-radius: 2px; }
+.field-value {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; white-space: pre-wrap; font-size: 14px;
+}
+.field-value em { color: var(--text-3); font-style: normal; font-size: 12px; }
+.tag { display: inline-block; background: var(--primary-light); color: var(--primary); padding: 3px 10px; border-radius: 6px; margin: 2px 4px 2px 0; font-size: 12px; }
+.meta {
+  margin-top: 20px; padding: 14px 16px; background: #f0fdf4;
+  border-radius: 10px; font-size: 12px; color: #166534;
+  border-left: 3px solid #22c55e;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>📦 五平台内容格式样品</h1>
+    <p>同一个主题「AI 办公提效课」，在不同平台的原生内容格式对比</p>
+    <span class="badge">切换标签查看各平台差异 ↓</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-p="douyin">♪ 抖音</button>
+    <button class="tab" data-p="xhs">📕 小红书</button>
+    <button class="tab" data-p="sph">▶ 视频号</button>
+    <button class="tab" data-p="bili">📺 B站</button>
+    <button class="tab" data-p="wechat">💬 公众号</button>
+  </div>
+
+  <!-- 抖音 -->
+  <div class="panel active" id="douyin">
+    <div class="card">
+      <div class="platform-head">
+        <div class="platform-icon">♪</div>
+        <div><h2>抖音 · 短视频脚本</h2><p>完播率为王 · 前3秒钩子 · 30-60秒 · 强互动</p></div>
+      </div>
+      <div class="field"><div class="field-label">前3秒钩子</div><div class="field-value">你还在加班整理会议纪要吗？其实 AI 10 秒就能搞定。</div></div>
+      <div class="field"><div class="field-label">口播脚本</div><div class="field-value">【0-3秒·钩子】你还在熬夜写周报？其实 AI 10 秒就能搞定。
+【3-20秒·卖点1】第一，把零散的想法丢给 AI，它自动帮你理成有条理的文档，排版都不用你操心。
+【20-40秒·卖点2】第二，会议录音转文字，重点自动提炼，再也不用边听边记到手酸。
+【40-60秒·结尾】工具我放评论区了，先点赞收藏，别到用的时候找不到。</div></div>
+      <div class="field"><div class="field-label">BGM建议 / 封面大字标题</div><div class="field-value">BGM：快节奏卡点音乐<br>封面：AI 10秒搞定周报（大字）</div></div>
+      <div class="field"><div class="field-label">互动引导 / 话题标签</div><div class="field-value">先点赞，评论区扣「想要」<br><span class="tag">#AI工具</span><span class="tag">#办公提效</span><span class="tag">#打工人</span></div></div>
+      <div class="meta">✓ 适配逻辑：公域推荐 · 完播率优先 · 短句口语化 · 封面大字 · 引导评论</div>
+    </div>
+  </div>
+
+  <!-- 小红书 -->
+  <div class="panel" id="xhs">
+    <div class="card">
+      <div class="platform-head">
+        <div class="platform-icon">📕</div>
+        <div><h2>小红书 · 图文笔记</h2><p>清单感 · 收藏欲 · 种草分享 · 搜索+推荐双驱动</p></div>
+      </div>
+      <div class="field"><div class="field-label">笔记标题（≤20字）</div><div class="field-value">谁懂啊！AI 让我每天准点下班了 😭</div></div>
+      <div class="field"><div class="field-label">正文（emoji分段·每段卖点+感受）</div><div class="field-value">✨以前我最怕周一，一堆周报会议纪要等着写，常常加班到八九点。
+💡直到我把这几个 AI 用法摸透，现在每天 6 点准时走人：
+📝【写周报】把今天做的事随手记几句丢给 AI，一份结构清晰的周报就出来了，领导还夸我写得有条理。
+🎙【会议纪要】录音转文字 + 自动提炼重点，再也不用边听边疯狂敲键盘。
+📊【做表格】不会函数没关系，用自然语言描述需求，AI 直接帮你写好公式。
+🙋‍♀️真心建议每个打工人都学一点 AI，不是要你当程序员，而是让工具替你干重复的活。
+⭐️先收藏！哪天加班到崩溃时翻出来看看，说不定就解放了～</div></div>
+      <div class="field"><div class="field-label">封面提示 / 收藏引导</div><div class="field-value">封面：3:4 干净背景 + 大字标题「AI让我准点下班」<br>结尾引导收藏关注</div></div>
+      <div class="field"><div class="field-label">话题标签</div><div class="field-value"><span class="tag">#职场效率</span><span class="tag">#AI工具</span><span class="tag">#打工人必备</span><span class="tag">#提效神器</span></div></div>
+      <div class="meta">✓ 适配逻辑：标题≤20字 · 闺蜜分享语气 · emoji分段 · 关键词布局 · 引导收藏</div>
+    </div>
+  </div>
+
+  <!-- 视频号 -->
+  <div class="panel" id="sph">
+    <div class="card">
+      <div class="platform-head">
+        <div class="platform-icon">▶</div>
+        <div><h2>视频号 · 短口播</h2><p>社交推荐 · 重情绪 · 转发裂变 · 价值感悟</p></div>
+      </div>
+      <div class="field"><div class="field-label">扎心开头</div><div class="field-value">你有没有发现，越努力加班的人，越容易被工作淹没？</div></div>
+      <div class="field"><div class="field-label">口播稿（45秒-3分钟）</div><div class="field-value">你有没有发现，越努力加班的人，越容易被工作淹没？
+我以前也是，直到想明白一件事：真正拉开差距的，不是谁更能熬，而是谁更会用工具。
+分享一个我每天都在用的方法——把重复的工作交给 AI。
+写周报、整理会议纪要、做数据表格，这些过去占掉我一多半时间的事，现在几分钟就能搞定。
+省下来的时间，我用来学习、用来思考，而不是机械地敲键盘。
+工具只是手段，但如果你还在用蛮力，真的可以试试换个方式。</div></div>
+      <div class="field"><div class="field-label">观点金句（封面用）/ 转发引导</div><div class="field-value">金句：拉开差距的不是努力，是会用一个好工具<br>转发引导：发给那个总在加班的朋友</div></div>
+      <div class="field"><div class="field-label">话题标签</div><div class="field-value"><span class="tag">#AI提效</span><span class="tag">#职场干货</span><span class="tag">#成长</span></div></div>
+      <div class="meta">✓ 适配逻辑：社交推荐 · 情绪共鸣 · 观点金句封面 · 引导转发 · 可挂公众号链接沉淀私域</div>
+    </div>
+  </div>
+
+  <!-- B站 -->
+  <div class="panel" id="bili">
+    <div class="card">
+      <div class="platform-head">
+        <div class="platform-icon">📺</div>
+        <div><h2>B站 · 分镜脚本</h2><p>深度干货 · 横屏16:9 · 章节标记 · 5-15分钟</p></div>
+      </div>
+      <div class="field"><div class="field-label">视频标题</div><div class="field-value">AI 真能提效？我实测了 3 个办公场景，结果出乎意料</div></div>
+      <div class="field"><div class="field-label">开头10秒（抛问题）</div><div class="field-value">【画面：作者面对电脑一脸疲惫】如果你每天都在为写周报、整纪要、做表格发愁，这条视频可能会改变你的工作方式。</div></div>
+      <div class="field"><div class="field-label">分镜脚本</div><div class="field-value">【00:30-02:00 场景一·写周报】
+画面：屏幕录制，输入零散工作记录
+讲解：把今天做的事随手记几句，让 AI 帮你整理成结构化周报，对比手动写的版本，省了至少 20 分钟。
+【02:00-04:00 场景二·会议纪要】
+画面：录音转文字演示 + 重点高亮
+讲解：会议录音丢进去，自动转文字并提炼重点，再也不用边听边记。注意这个细节——一定要检查专有名词是否准确。
+【04:00-06:00 场景三·数据表格】
+画面：自然语言生成 Excel 公式
+讲解：不会函数没关系，用大白话描述需求，AI 直接给你公式。这里我踩过一个坑，适当限定数据范围准确率更高。</div></div>
+      <div class="field"><div class="field-label">章节标记 / 封面 / 结尾引导</div><div class="field-value">章节：00:00 开场 / 00:30 写周报 / 02:00 会议纪要 / 04:00 数据表格 / 06:00 总结<br>封面：16:9 另做带标题字版本<br>结尾：如果这期对你有帮助，记得一键三连～</div></div>
+      <div class="meta">✓ 适配逻辑：深度内容生态 · 提问式标题 · 分镜+画面提示 · 章节标记 · 引导三连</div>
+    </div>
+  </div>
+
+  <!-- 公众号 -->
+  <div class="panel" id="wechat">
+    <div class="card">
+      <div class="platform-head">
+        <div class="platform-icon">💬</div>
+        <div><h2>公众号 · 长图文</h2><p>私域阅读 · 故事钩子 · 情绪共鸣 · 1000字</p></div>
+      </div>
+      <div class="field"><div class="field-label">文章标题</div><div class="field-value">我用 AI 把每天的工作时间缩短了 2 小时，方法都在这里</div></div>
+      <div class="field"><div class="field-label">开篇故事钩子</div><div class="field-value">上周五晚上 9 点，我同事还在工位上改第 8 版周报。她苦笑着说："感觉自己像个永动机，可领导还是说不够细。"那一刻我突然意识到，我们很多人不是不够努力，而是把太多时间花在了本可以自动完成的事情上。</div></div>
+      <div class="field"><div class="field-label">正文（小标题分层·案例+金句）</div><div class="field-value">【一、被重复工作吃掉的时间】
+有数据显示，职场人平均每天有 40% 的时间花在重复性文档工作上。写周报、整理纪要、做表格……这些事重要吗？重要。但它们真的需要你亲力亲为吗？
+金句：忙碌不等于高效，有时候只是把简单的事做了太久。
+
+【二、AI 不是替代你，是帮你把时间花在刀刃上】
+我开始尝试把重复工作交给 AI。写周报时，我只输入几句话的流水账，它帮我整理成结构清晰的文档；开会时录音自动转文字并提炼重点；做表格时，用大白话描述需求就能生成公式。
+金句：工具的价值，不是让你少干活，而是让你把时间花在真正需要思考的事上。
+
+【三、从"会用"到"用好"】
+但 AI 不是万能的。会议纪要里的专有名词要人工核对，数据表格的范围适当限定准确率更高。把它当成一个需要你把关的助手，而不是甩手掌柜，才能真正提高效率。</div></div>
+      <div class="field"><div class="field-label">行动清单 / 关注引导</div><div class="field-value">今天就试试：①挑一件你最烦的重复工作 ②用 AI 做一遍 ③对比省下的时间<br>觉得有用，点个「在看」，让更多人准时下班。</div></div>
+      <div class="meta">✓ 适配逻辑：私域阅读 · 故事开篇 · 小标题分层 · 案例+金句 · 行动清单 · 关注引导</div>
+    </div>
+  </div>
+
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.p).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

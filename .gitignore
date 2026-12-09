@@ -1,0 +1,38 @@
+# ---- 依赖 ----
+node_modules/
+
+# ---- 构建产物 ----
+dist/
+out/
+*.asar
+build/
+
+# ---- 运行时 / 临时 ----
+*.log
+npm-debug.log*
+.smoke/
+shots/
+cover-shots/
+.cache/
+*.tmp
+*.bak
+
+# ---- 本地私有配置（含真实凭证）----
+src/cloud-config.local.js
+
+# ---- 本地数据与个人配置 ----
+# electron-store 的实际数据在用户目录，这里防误提交
+*.local.json
+
+# ---- 未纳入版本控制的素材 ----
+视频制作/
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 编辑器 ----
+.vscode/
+.idea/
+*.swp

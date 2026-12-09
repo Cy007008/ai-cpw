@@ -1,0 +1,47 @@
+{
+  "name": "content-studio",
+  "version": "1.1.0",
+  "description": "多平台内容生产工作台 - 抖音/小红书/视频号/B站/公众号",
+  "main": "src/main.js",
+  "author": "AI Content Studio",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.71e5d1e.202611161655",
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "electron": "^32.3.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.contentstudio.app",
+    "productName": "内容生产工作台",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "内容生产工作台"
+    }
+  }
+}

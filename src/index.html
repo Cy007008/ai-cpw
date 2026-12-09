@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内容生产工作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 左侧导航 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <div>
+            <div class="logo-title">内容工作台</div>
+            <div class="logo-subtitle">Content Studio</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">内容平台</div>
+        <button class="nav-item active" data-platform="douyin">
+          <span class="nav-icon">♪</span>
+          <span>抖音</span>
+        </button>
+        <button class="nav-item" data-platform="xiaohongshu">
+          <span class="nav-icon">📕</span>
+          <span>小红书</span>
+        </button>
+        <button class="nav-item" data-platform="shipinhao">
+          <span class="nav-icon">▶</span>
+          <span>视频号</span>
+        </button>
+        <button class="nav-item" data-platform="bilibili">
+          <span class="nav-icon">📺</span>
+          <span>B站</span>
+        </button>
+        <button class="nav-item" data-platform="wechat">
+          <span class="nav-icon">💬</span>
+          <span>公众号</span>
+        </button>
+      </nav>
+
+      <nav class="nav-section">
+        <div class="nav-label">工作台</div>
+        <button class="nav-item" data-page="calendar">
+          <span class="nav-icon">📅</span>
+          <span>发布日历</span>
+        </button>
+        <button class="nav-item" data-page="risk">
+          <span class="nav-icon">🛡</span>
+          <span>发布前检查</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <span class="nav-icon">🕐</span>
+          <span>历史内容</span>
+        </button>
+        <button class="nav-item" data-page="materials">
+          <span class="nav-icon">📚</span>
+          <span>素材库</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="settingsBtn">
+          <span class="nav-icon">⚙</span>
+          <span>设置</span>
+        </button>
+        <div class="status-indicator">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiStatusText">AI 未配置</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle">抖音内容生产</h1>
+          <p id="pageSubtitle">为抖音平台创作短视频内容</p>
+        </div>
+        <div class="topbar-right">
+          <span class="platform-badge" id="platformBadge">♪ 抖音</span>
+          <button class="btn btn-primary btn-sm generate-btn" id="generateBtn">✨ 一键生成</button>
+        </div>
+      </header>
+
+      <div class="workspace" id="workspace">
+        <!-- 日期选择栏 -->
+        <div class="date-bar">
+          <div class="date-nav">
+            <button class="date-arrow" id="prevDay" title="前一天">‹</button>
+            <div class="date-center">
+              <input type="date" class="date-input" id="datePicker">
+              <span class="date-weekday" id="dateWeekday">周一</span>
+            </div>
+            <button class="date-arrow" id="nextDay" title="后一天">›</button>
+          </div>
+          <div class="date-quick">
+            <button class="quick-btn" data-offset="-1">昨天</button>
+            <button class="quick-btn active" data-offset="0">今天</button>
+            <button class="quick-btn" data-offset="1">明天</button>
+          </div>
+          <button class="today-btn" id="backToToday">回到今天</button>
+        </div>
+
+        <!-- 当日内容区 -->
+        <div class="day-content" id="dayContent">
+          <div class="day-header">
+            <div class="day-header-left">
+              <h2 id="dayTitle">内容安排</h2>
+              <span class="day-count" id="dayCount">共 0 条</span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="addContentBtn">+ 新建内容</button>
+          </div>
+          <div class="platform-tip" id="platformTip">提示</div>
+          <div class="cross-platform-hint" id="crossPlatformHint" style="display:none"></div>
+          <div class="content-list" id="contentList">
+            <!-- 内容卡片由 JS 渲染 -->
+          </div>
+        </div>
+
+        <!-- 发布前检查页 -->
+        <div class="risk-panel" id="riskPanel" style="display:none">
+          <div class="filter-bar">
+            <button class="btn btn-primary btn-sm" id="riskRescan">重新扫描</button>
+            <span class="label-hint">本地词库扫描，不联网，仅作发布前提醒</span>
+          </div>
+          <div class="hist-stats" id="riskStats"></div>
+          <div class="risk-list" id="riskList"></div>
+        </div>
+
+        <!-- 发布日历页 -->
+        <div class="calendar-panel" id="calendarPanel" style="display:none">
+          <div class="cal-toolbar">
+            <div class="cal-nav">
+              <button class="date-arrow" id="calPrevMonth" title="上个月">‹</button>
+              <h2 class="cal-title" id="calTitle">2026 年 1 月</h2>
+              <button class="date-arrow" id="calNextMonth" title="下个月">›</button>
+            </div>
+            <div class="cal-toolbar-right">
+              <span class="label-hint">拖动下方明细到日历格子可改期</span>
+              <button class="today-btn" id="calToday">回到本月</button>
+            </div>
+          </div>
+          <div class="hist-stats" id="calStats"></div>
+          <div class="cal-weekdays">
+            <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="hour-heatmap" id="hourHeatmap"></div>
+          <div class="cal-detail" id="calDetail"></div>
+        </div>
+
+        <!-- 历史内容页 -->
+        <div class="history-panel" id="historyPanel" style="display:none">
+          <div class="filter-bar">
+            <input class="form-input filter-search" id="histSearch" placeholder="搜索标题或正文关键词…">
+            <select class="form-input filter-select" id="histPlatform">
+              <option value="all">全部平台</option>
+              <option value="douyin">♪ 抖音</option>
+              <option value="xiaohongshu">📕 小红书</option>
+              <option value="shipinhao">▶ 视频号</option>
+              <option value="bilibili">📺 B站</option>
+              <option value="wechat">💬 公众号</option>
+            </select>
+            <select class="form-input filter-select" id="histStatus">
+              <option value="all">全部状态</option>
+              <option value="draft">草稿</option>
+              <option value="ready">待发布</option>
+              <option value="published">已发布</option>
+            </select>
+            <input type="date" class="form-input filter-select" id="histDate" title="按日期筛选">
+            <button class="btn btn-secondary btn-sm" id="histReset">重置</button>
+            <button class="btn btn-secondary btn-sm" id="histExport">导出 Markdown</button>
+          </div>
+          <div class="hist-stats" id="histStats"></div>
+          <div class="content-list" id="histList"></div>
+        </div>
+
+        <!-- 素材库页 -->
+        <div class="materials-panel" id="materialsPanel" style="display:none">
+          <div class="filter-bar">
+            <input class="form-input filter-search" id="materialSearch" placeholder="搜索素材…">
+            <select class="form-input filter-select" id="materialKindFilter">
+              <option value="all">全部类型</option>
+              <option value="source">📄 母版素材</option>
+              <option value="selling">💡 卖点</option>
+              <option value="quote">✨ 金句</option>
+              <option value="title">🔥 爆款标题</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="addMaterialBtn">+ 新建素材</button>
+          </div>
+          <div class="material-grid" id="materialList"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 一键生成弹窗 -->
+  <div class="modal-overlay" id="generateModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2>✨ 一键生成 · 全平台内容</h2>
+        <button class="modal-close" id="closeGenerate">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-engine-card" style="margin-bottom:18px">
+          <div class="engine-icon">✦</div>
+          <div>
+            <strong>免密钥云服务已就绪</strong>
+            <span>无需填 Key，填主题即可一键生成</span>
+          </div>
+        </div>
+        <div class="gen-section">
+          <label class="form-label">主题 / 母版素材 <span class="label-hint">填一次，五平台各出一版</span></label>
+          <textarea class="form-input gen-input" id="genSource" rows="5" placeholder="输入主题，或粘贴一段 200 字左右的母版素材。&#10;&#10;例如：AI 提示词包帮不会写指令的人直接复制使用，卖点是省时间、不用学、直接套用……"></textarea>
+          <div class="gen-examples">
+            <span>试试示例：</span>
+            <button class="example-chip" data-example="ai-office">AI 办公提效课</button>
+            <button class="example-chip" data-example="ai-prompt">AI 提示词包</button>
+            <button class="link-btn" id="toggleAdvanced">⚙ 高级参数 ▾</button>
+          </div>
+        </div>
+
+        <div class="gen-section">
+          <label class="form-label">参数模板 <span class="label-hint">一键套用常用的受众/语气/卖点组合</span></label>
+          <div class="template-bar" id="templateBar"></div>
+        </div>
+
+        <div class="gen-section gen-advanced" id="genAdvanced" style="display:none">
+          <div class="adv-grid">
+            <div>
+              <label class="form-label">目标受众</label>
+              <input class="form-input" id="genAudience" placeholder="如：25-35 岁职场新人">
+            </div>
+            <div>
+              <label class="form-label">语气风格</label>
+              <select class="form-input" id="genTone">
+                <option value="">跟随平台默认</option>
+                <option value="亲切闺蜜分享">亲切闺蜜分享</option>
+                <option value="专业干货">专业干货</option>
+                <option value="犀利观点">犀利观点</option>
+                <option value="幽默轻松">幽默轻松</option>
+                <option value="扎心共鸣">扎心共鸣</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">篇幅偏好</label>
+              <select class="form-input" id="genLength">
+                <option value="">跟随平台默认</option>
+                <option value="精简（尽量短）">精简</option>
+                <option value="适中">适中</option>
+                <option value="详细（充分展开）">详细</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">必须体现的卖点</label>
+              <input class="form-input" id="genPoints" placeholder="用逗号分隔，如：10秒出稿,不用学提示词">
+            </div>
+          </div>
+          <div class="adv-footer">
+            <button class="btn btn-secondary btn-sm" id="saveAsTemplateBtn">＋ 把当前参数存为模板</button>
+          </div>
+        </div>
+
+        <div class="gen-section">
+          <label class="form-label">选择要生成的平台</label>
+          <div class="gen-platforms">
+            <label class="gen-check"><input type="checkbox" value="douyin" checked><span>♪ 抖音</span></label>
+            <label class="gen-check"><input type="checkbox" value="xiaohongshu" checked><span>📕 小红书</span></label>
+            <label class="gen-check"><input type="checkbox" value="shipinhao" checked><span>▶ 视频号</span></label>
+            <label class="gen-check"><input type="checkbox" value="bilibili" checked><span>📺 B站</span></label>
+            <label class="gen-check"><input type="checkbox" value="wechat" checked><span>💬 公众号</span></label>
+          </div>
+        </div>
+
+        <div class="gen-section">
+          <label class="form-label">发布日期</label>
+          <input class="form-input" type="date" id="genDate" style="max-width:220px">
+          <span class="label-hint">生成的内容会存到这个日期下</span>
+        </div>
+
+        <div class="gen-actions">
+          <button class="btn btn-secondary" id="fillDemoBtn">填充示例内容</button>
+          <button class="btn btn-primary" id="doGenerateBtn">✨ 开始生成</button>
+        </div>
+
+        <div class="gen-result" id="genResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 内容编辑弹窗 -->
+  <div class="modal-overlay" id="contentModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="contentModalTitle">新建内容</h2>
+        <button class="modal-close" id="closeContentModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div>
+            <label class="form-label">内容类型</label>
+            <select class="form-input" id="contentType">
+              <option value="topic">选题灵感</option>
+              <option value="script">视频脚本</option>
+              <option value="note">图文笔记</option>
+              <option value="full">全套内容包</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">状态</label>
+            <select class="form-input" id="contentStatus">
+              <option value="draft">草稿</option>
+              <option value="ready">待发布</option>
+              <option value="published">已发布</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dynamic-fields" id="dynamicFields">
+          <!-- 根据平台动态渲染字段 -->
+        </div>
+
+        <div class="settings-actions">
+          <button class="btn btn-danger" id="deleteContentBtn" style="display:none">删除</button>
+          <button class="btn btn-primary" id="saveContentBtn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 素材弹窗 -->
+  <div class="modal-overlay" id="materialModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="materialModalTitle">新建素材</h2>
+        <button class="modal-close" id="closeMaterialModal">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">素材类型</label>
+        <select class="form-input" id="materialKind">
+          <option value="source">📄 母版素材</option>
+          <option value="selling">💡 卖点</option>
+          <option value="quote">✨ 金句</option>
+          <option value="title">🔥 爆款标题</option>
+        </select>
+        <label class="form-label">标题（可选）</label>
+        <input class="form-input" id="materialTitle" placeholder="如：AI 办公提效课 · 主素材">
+        <label class="form-label">内容</label>
+        <textarea class="form-input" id="materialContent" rows="8" placeholder="粘贴母版素材、卖点清单或金句…"></textarea>
+        <div class="settings-actions">
+          <button class="btn btn-danger" id="deleteMaterialBtn" style="display:none">删除</button>
+          <button class="btn btn-primary" id="saveMaterialBtn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- 模板编辑弹窗 -->
+  <div class="modal-overlay" id="templateModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="templateModalTitle">保存为模板</h2>
+        <button class="modal-close" id="closeTemplateModal">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">模板名称 *</label>
+        <input class="form-input" id="tplName" placeholder="如：小红书种草专用">
+        <label class="form-label">一句话说明（可选）</label>
+        <input class="form-input" id="tplDesc" placeholder="如：适合推新品，强调真实体验">
+        <label class="form-label">目标受众</label>
+        <input class="form-input" id="tplAudience" placeholder="如：25-35 岁职场新人">
+        <label class="form-label">语气风格</label>
+        <select class="form-input" id="tplTone">
+          <option value="">跟随平台默认</option>
+          <option value="亲切闺蜜分享">亲切闺蜜分享</option>
+          <option value="专业干货">专业干货</option>
+          <option value="犀利观点">犀利观点</option>
+          <option value="幽默轻松">幽默轻松</option>
+          <option value="扎心共鸣">扎心共鸣</option>
+        </select>
+        <label class="form-label">篇幅偏好</label>
+        <select class="form-input" id="tplLength">
+          <option value="">跟随平台默认</option>
+          <option value="精简（尽量短）">精简</option>
+          <option value="适中">适中</option>
+          <option value="详细（充分展开）">详细</option>
+        </select>
+        <label class="form-label">必须体现的卖点</label>
+        <input class="form-input" id="tplPoints" placeholder="用逗号分隔">
+        <div class="settings-actions">
+          <button class="btn btn-danger" id="deleteTemplateBtn" style="display:none">删除</button>
+          <button class="btn btn-primary" id="saveTemplateBtn">保存模板</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模板管理弹窗 -->
+  <div class="modal-overlay" id="templateManagerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📋 管理参数模板</h2>
+        <button class="modal-close" id="closeTemplateManager">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="filter-bar">
+          <button class="btn btn-primary btn-sm" id="newTemplateFromManager">+ 新建模板</button>
+          <span class="label-hint">内置模板可「另存为」后修改</span>
+        </div>
+        <div class="tpl-manager-list" id="templateManagerList"></div>
+      </div>
+    </div>
+  </div>
+
+<!-- 封面生成弹窗 -->
+  <div class="modal-overlay" id="coverModal">
+    <div class="modal modal-cover">
+      <div class="modal-header">
+        <h2>🖼 生成封面</h2>
+        <button class="modal-close" id="closeCover">×</button>
+      </div>
+      <div class="modal-body cover-body">
+        <div class="cover-left">
+          <div class="cover-canvas-wrap">
+            <canvas id="coverCanvas" width="1080" height="1440"></canvas>
+          </div>
+          <div class="cover-status" id="coverStatus"></div>
+        </div>
+
+        <div class="cover-right">
+          <label class="form-label">平台规格</label>
+          <select class="form-input" id="coverPlatform"></select>
+
+          <label class="form-label">背景来源</label>
+          <select class="form-input" id="coverBgSource">
+            <option value="code">🎨 纯代码生成（免费·即时）</option>
+            <option value="ai">✨ AI 生成（需配置 API）</option>
+            <option value="upload">📁 上传本地图片</option>
+          </select>
+
+          <div id="coverCodeOptions">
+            <label class="form-label">配色方案</label>
+            <select class="form-input" id="coverPalette"></select>
+
+            <div class="cover-row">
+              <div>
+                <label class="form-label">版式</label>
+                <select class="form-input" id="coverLayout"></select>
+              </div>
+              <div>
+                <label class="form-label">背景纹理</label>
+                <select class="form-input" id="coverTexture"></select>
+              </div>
+            </div>
+
+            <label class="form-label">角标文字 <span class="label-hint">可选，显示在封面角落</span></label>
+            <input class="form-input" id="coverBadge" placeholder="如：干货 / 3个方法 / 必看">
+            <div class="cover-layout-tip" id="coverLayoutTip"></div>
+            <p class="settings-hint">💡 标题里用 <b>|</b> 分隔，后半段会变成强调色。如：AI提效|准点下班</p>
+            <button class="btn btn-secondary btn-sm" id="shufflePaletteBtn" style="width:100%;margin-top:10px">🎲 随机换配色</button>
+          </div>
+
+          <div id="coverAiOptions" style="display:none">
+            <label class="form-label">背景风格</label>
+            <select class="form-input" id="coverStyle"></select>
+            <div class="cover-actions">
+              <button class="btn btn-primary" id="genCoverBtn">✨ 生成背景图</button>
+              <button class="btn btn-secondary" id="uploadCoverBtn">上传图片</button>
+            </div>
+          </div>
+
+          <label class="form-label">封面标题（大字）</label>
+          <textarea class="form-input" id="coverTitle" rows="2" placeholder="封面上的主标题，建议 8-14 字"></textarea>
+
+          <label class="form-label">副标题（可选）</label>
+          <input class="form-input" id="coverSubtitle" placeholder="小字补充说明">
+
+          <div class="cover-row">
+            <div>
+              <label class="form-label">文字位置</label>
+              <select class="form-input" id="coverPosition">
+                <option value="center">居中</option>
+                <option value="top">顶部</option>
+                <option value="bottom">底部</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">文字颜色</label>
+              <select class="form-input" id="coverTextColor">
+                <option value="#ffffff">白色</option>
+                <option value="#111111">黑色</option>
+                <option value="#fbbf24">亮黄</option>
+                <option value="#f43f5e">玫红</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="form-label">字号大小</label>
+          <input class="form-input" type="range" id="coverSize" min="0.6" max="1.6" step="0.05" value="1">
+
+          <label class="form-label">背景压暗（让文字更清楚）</label>
+          <input class="form-input" type="range" id="coverOverlay" min="0" max="0.75" step="0.05" value="0.35">
+
+          <div class="cover-actions">
+            <button class="btn btn-secondary" id="copyCoverBtn">复制图片</button>
+            <button class="btn btn-secondary" id="saveCoverBtn">保存 PNG</button>
+          </div>
+          <p class="settings-hint">AI 只生成背景，文字由本地合成 —— 标题准确可控，随时可改。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙ 设置</h2>
+        <button class="modal-close" id="closeSettings">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-nav">
+          <button class="settings-nav-item" data-goto="sec-channel">AI 通道</button>
+          <button class="settings-nav-item" data-goto="sec-cover">封面图生成</button>
+          <button class="settings-nav-item" data-goto="sec-personal">个人信息</button>
+        </div>
+
+        <div class="settings-section">
+          <h3 id="sec-channel">AI 通道</h3>
+          <p class="settings-hint">额度不足时可随时切换，无需重装应用</p>
+          <div class="channel-switch">
+            <label class="channel-option">
+              <input type="radio" name="aiChannel" value="cloud" checked>
+              <span><strong>免密钥云服务</strong><small>不用填 Key，走应用额度</small></span>
+            </label>
+            <label class="channel-option">
+              <input type="radio" name="aiChannel" value="custom">
+              <span><strong>自有 API Key</strong><small>用自己的额度，随时可换</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section" id="cloudSettings">
+          <h3 id="sec-cloud">云服务设置</h3>
+          <label class="form-label">生成模型</label>
+          <select class="form-input" id="cloudModel">
+            <option value="auto">Auto（自动匹配 · 默认）</option>
+          </select>
+          <p class="settings-hint">不同模型效果与积分消耗不同，可按需选择</p>
+
+          <details class="advanced-box">
+            <summary>高级：更换云服务账号 / 应用凭证</summary>
+            <p class="settings-hint">
+              当前账号额度用尽时：用另一个有额度的 WorkBuddy 账号重新开通云服务，
+              把新的 Endpoint 和 Publishable Key 填到下面，保存即可生效，无需重装。
+            </p>
+            <label class="form-label">Endpoint</label>
+            <input class="form-input" id="cloudEndpoint" placeholder="https://xxx.app.workbuddy.host">
+            <label class="form-label">Publishable Key</label>
+            <input class="form-input" id="cloudPublishableKey" placeholder="wbpk_...">
+          </details>
+        </div>
+
+        <div class="settings-section" id="customSettings" style="display:none">
+          <h3 id="sec-custom">自有 API Key 配置</h3>
+          <p class="settings-hint">支持 OpenAI 兼容格式（DeepSeek / 通义 / OpenAI 等）</p>
+          <label class="form-label">服务商</label>
+          <select class="form-input" id="aiProvider">
+            <option value="deepseek">DeepSeek</option>
+            <option value="qwen">通义千问</option>
+            <option value="openai">OpenAI</option>
+            <option value="custom">自定义</option>
+          </select>
+          <label class="form-label">API Base URL</label>
+          <input class="form-input" id="aiBaseUrl" placeholder="https://api.deepseek.com/v1">
+          <label class="form-label">模型名称</label>
+          <input class="form-input" id="aiModel" placeholder="deepseek-chat">
+          <label class="form-label">API Key</label>
+          <input class="form-input" id="aiApiKey" type="password" placeholder="sk-...">
+          <label class="form-label">图片生成模型 <span class="label-hint">用于封面背景图</span></label>
+          <input class="form-input" id="aiImageModel" placeholder="gpt-image-1 / dall-e-3 / flux 等">
+        </div>
+
+
+
+        <div class="settings-section">
+          <h3 id="sec-cover">封面图生成</h3>
+          <p class="settings-hint">AI 生成封面背景图，文字在本地 Canvas 合成</p>
+
+          <div class="channel-switch cover-mode-switch">
+            <label class="channel-option">
+              <input type="radio" name="coverMode" value="follow" checked>
+              <span><strong>跟随内容生成</strong><small>复用上面自有 API Key 的配置</small></span>
+            </label>
+            <label class="channel-option">
+              <input type="radio" name="coverMode" value="custom">
+              <span><strong>单独配置</strong><small>用另一套图片 API</small></span>
+            </label>
+            <label class="channel-option">
+              <input type="radio" name="coverMode" value="none">
+              <span><strong>不启用</strong><small>仅上传本地图片</small></span>
+            </label>
+          </div>
+
+          <div class="cover-mode-box" id="coverFollowBox">
+            <p class="settings-hint" id="coverFollowHint">将复用上方自有 API Key</p>
+          </div>
+
+          <div class="cover-mode-box" id="coverCustomBox" style="display:none">
+            <label class="form-label">API Base URL</label>
+            <input class="form-input" id="coverBaseUrl" placeholder="https://apihub.agnes-ai.cn/v1">
+            <label class="form-label">模型名称</label>
+            <input class="form-input" id="coverModel" placeholder="agnes-image-2.5-flash">
+            <label class="form-label">API Key</label>
+            <input class="form-input" id="coverApiKey" type="password" placeholder="sk-...">
+          </div>
+
+          <div class="cover-mode-box" id="coverNoneBox" style="display:none">
+            <p class="settings-hint">AI 生图已关闭。生成封面时仍可「上传图片」作为背景。</p>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 id="sec-personal">个人信息</h3>
+          <label class="form-label">署名/作者名</label>
+          <input class="form-input" id="authorName" placeholder="用于生成内容的署名">
+        </div>
+
+        <div class="settings-section">
+          <button class="btn btn-secondary" id="testAiBtn">测试当前通道</button>
+          <div class="test-result" id="testResult"></div>
+          <div class="settings-actions">
+            <button class="btn btn-primary" id="saveSettingsBtn">保存设置</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div class="toast" id="toast"></div>
+
+  <script src="platforms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

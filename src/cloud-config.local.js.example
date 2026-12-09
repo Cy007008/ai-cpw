@@ -1,0 +1,14 @@
+// ============================================================
+// 这是示例文件。请复制为 cloud-config.local.js 后填写你的凭证。
+//
+//   cp src/cloud-config.local.js.example src/cloud-config.local.js
+//
+// cloud-config.local.js 已被 .gitignore 忽略，不会提交到仓库。
+// 千万不要把真实凭证写回 cloud-config.js（那个文件会被提交）。
+// ============================================================
+module.exports = {
+  // 换成你自己的云服务地址
+  endpoint: 'https://你的环境地址.workbuddy.host',
+  // 换成你自己的 publishable key
+  publishableKey: '在此填入你的密钥'
+};
