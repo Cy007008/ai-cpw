@@ -1872,12 +1872,13 @@ function drawLines(ctx, lines, x, y, size, color, accent, align, lineH, shadow) 
     } else {
       // 分段测量后整体居中/左对齐
       ctx.font = '900 ' + size + 'px ' + FONT;
+      const gapChar = size * 0.06; // 分段之间的微间距，避免两段贴死
       const w0 = ctx.measureText(parts[0]).width;
       const w1 = ctx.measureText(parts.slice(1).join('|')).width;
-      const total = w0+w1;
+      const total = w0 + w1 + gapChar;
       let cx = align==='left' ? tx : tx - total/2;
       ctx.textAlign='left';
-      ctx.fillStyle=color; ctx.fillText(parts[0], cx, yy); cx += w0;
+      ctx.fillStyle=color; ctx.fillText(parts[0], cx, yy); cx += w0 + gapChar;
       ctx.fillStyle=accent; ctx.fillText(parts.slice(1).join('|'), cx, yy);
       ctx.textAlign = align||'center';
     }
@@ -1963,7 +1964,10 @@ function layoutNumber(ctx,w,h,p,o) {
   ctx.globalAlpha=1;
   // 数字下划线
   ctx.fillStyle=p.accent;ctx.fillRect(w*0.28,h*0.55,w*0.44,w*0.008);
-  const rest=String(o.title).replace(/[0-9]+/g,'').trim()||o.title;
+  // 去掉数字后，若剩余以量词开头（个/款/招/条/种/步/件），一并去掉，避免「个方法…」这种残缺
+  let rest = String(o.title).replace(/[0-9]+/g, '').trim();
+  rest = rest.replace(/^[个款招条种步件套项]/, '').trim();
+  if (!rest) rest = o.title;
   const fit=fitTitle(ctx,rest,w*0.80,w*0.105,w*0.06);
   drawLines(ctx,fit.lines,w/2,h*0.73,fit.size,p.text,p.accent,'center',fit.size*1.25,false);
   if(o.subtitle){
