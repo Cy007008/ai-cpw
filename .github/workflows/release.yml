@@ -33,25 +33,37 @@ jobs:
           npx electron-builder --win 2>&1 | tee build.log
           exit ${PIPESTATUS[0]}
 
-      - name: 记录构建日志（失败时提交到仓库）
+      - name: 记录构建日志（失败时写入仓库）
         if: failure()
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           echo "=== 开始记录构建日志 ==="
-          if [ -f build.log ]; then
-            cp build.log build-error.log
-            git config user.name "ci-bot"
-            git config user.email "ci-bot@github.com"
-            git add build-error.log
-            git commit -m "ci: 构建失败日志 $(date -u +%Y%m%dT%H%M%SZ)"
-            git push --force origin HEAD:refs/heads/ci-logs
-            echo "日志已推送，退出码: $?"
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          if [ -f build.log ] && [ -s build.log ]; then
+            echo "build.log 大小: $(wc -c < build.log) 字节"
+            # 通过 GitHub API 把日志写到 ci-logs 分支
+            # 1) 确保分支存在
+            gh api repos/Cy007008/ai-cpw/git/refs \
+              -f ref=refs/heads/ci-logs \
+              -f sha="$(git rev-parse HEAD)" \
+              --method POST 2>/dev/null || echo "分支可能已存在，继续"
+            # 2) 写入日志文件
+            CONTENT="$(base64 -w0 build.log)"
+            gh api repos/Cy007008/ai-cpw/contents/build-error.log \
+              -f message="ci: 构建失败日志 ${STAMP}" \
+              -f content="${CONTENT}" \
+              -f branch=ci-logs \
+              --method PUT
+            echo "日志已通过 API 写入 ci-logs 分支"
           else
-            echo "未找到 build.log"
+            echo "未找到或为空 build.log"
+            # 兜底：把工作区状态记下来
+            ls -la
           fi
           echo "=== 记录完成 ==="
-          # 该步骤永不失败，保证日志尽可能落盘
           exit 0
 
       - name: 确认构建产物
