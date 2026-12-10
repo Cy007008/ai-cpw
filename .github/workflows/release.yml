@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - name: 安装 Node.js
         uses: actions/setup-node@v4
@@ -35,14 +37,22 @@ jobs:
         if: failure()
         shell: bash
         run: |
+          set +e
+          echo "=== 开始记录构建日志 ==="
           if [ -f build.log ]; then
             cp build.log build-error.log
+            git config user.name "ci-bot"
+            git config user.email "ci-bot@github.com"
             git add build-error.log
-            git -c user.name="ci-bot" -c user.email="ci-bot@github.com" commit -m "ci: 构建失败日志 $(date -u +%Y%m%dT%H%M%SZ)" || true
-            git push origin HEAD:refs/heads/ci-logs 2>&1 || echo "推送日志分支失败（可能已存在或无权限）"
+            git commit -m "ci: 构建失败日志 $(date -u +%Y%m%dT%H%M%SZ)"
+            git push --force origin HEAD:refs/heads/ci-logs
+            echo "日志已推送，退出码: $?"
           else
             echo "未找到 build.log"
           fi
+          echo "=== 记录完成 ==="
+          # 该步骤永不失败，保证日志尽可能落盘
+          exit 0
 
       - name: 确认构建产物
         shell: bash
