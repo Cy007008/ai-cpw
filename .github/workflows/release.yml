@@ -25,29 +25,24 @@ jobs:
       - name: 安装依赖
         run: npm ci
 
-      - name: 编译安装包（失败自动重试）
+      - name: 编译安装包
         shell: bash
         run: |
-          set -o pipefail
-          for i in 1 2 3; do
-            echo "========== 第 $i 次编译尝试 =========="
-            if npx electron-builder --win --verbose 2>&1 | tee build.log; then
-              echo "编译成功"
-              exit 0
-            fi
-            echo "第 $i 次失败，等待 15 秒后重试..."
-            sleep 15
-          done
-          echo "三次尝试均失败，完整日志见 build.log"
-          exit 1
+          npx electron-builder --win 2>&1 | tee build.log
+          exit ${PIPESTATUS[0]}
 
-      - name: 上传构建日志（仅失败时）
+      - name: 记录构建日志（失败时提交到仓库）
         if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-logs
-          path: build.log
-          if-no-files-found: ignore
+        shell: bash
+        run: |
+          if [ -f build.log ]; then
+            cp build.log build-error.log
+            git add build-error.log
+            git -c user.name="ci-bot" -c user.email="ci-bot@github.com" commit -m "ci: 构建失败日志 $(date -u +%Y%m%dT%H%M%SZ)" || true
+            git push origin HEAD:refs/heads/ci-logs 2>&1 || echo "推送日志分支失败（可能已存在或无权限）"
+          else
+            echo "未找到 build.log"
+          fi
 
       - name: 确认构建产物
         shell: bash
