@@ -29,6 +29,8 @@ jobs:
 
       - name: 编译安装包
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npx electron-builder --win 2>&1 | tee build.log
           exit ${PIPESTATUS[0]}

@@ -43,11 +43,6 @@
       "createStartMenuShortcut": true,
       "shortcutName": "内容生产工作台"
     },
-    "artifactName": "ContentStudio-${version}-win-${arch}.${ext}",
-    "publish": {
-      "provider": "github",
-      "owner": "Cy007008",
-      "repo": "ai-cpw"
-    }
+    "artifactName": "ContentStudio-${version}-win-${arch}.${ext}"
   }
 }
